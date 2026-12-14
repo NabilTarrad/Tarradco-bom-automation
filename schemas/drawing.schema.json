@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TARRADCO drawing request (Draw in AutoCAD tab)",
+  "description": "One request, or {\"drawings\": [ ... ]}. Units mm, angles in degrees (0 = +X / right, 90 = back, 270 = front). Never guess a value: leave it out and ask - the page stops and lists what is missing. Do not invent standard sizes (pipe OD, schedule, flange) - give od_mm only from the pipe table.",
+  "type": "object",
+  "required": ["part_type", "mark", "qty", "material", "standard"],
+  "properties": {
+    "part_type": {"enum": ["PLATE", "VTANK"], "description": "PLATE = plate / CNC part; VTANK = vertical cylindrical tank"},
+    "mark": {"type": "string", "description": "Part mark, e.g. P-01 or BV-025"},
+    "title": {"type": "string"},
+    "qty": {"type": "number", "minimum": 1},
+    "material": {"type": "string", "description": "Grade exactly as on the drawing (A36, S275JR, SS304, ST3 ...)"},
+    "standard": {"type": "string", "description": "API 650, ASME ..., or 'none'"},
+    "issue": {"enum": ["PRELIMINARY", "FOR APPROVAL", "FOR FABRICATION"], "default": "PRELIMINARY"},
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "source": {"type": "string", "description": "File / page the dimensions came from"},
+    "plate": {
+      "type": "object",
+      "description": "Origin 0,0 = bottom-left corner",
+      "required": ["length_mm", "width_mm", "t_mm"],
+      "properties": {
+        "length_mm": {"type": "number"}, "width_mm": {"type": "number"}, "t_mm": {"type": "number"},
+        "corner_r_mm": {"type": "number", "default": 0},
+        "holes": {"type": "array", "items": {"type": "object", "required": ["d_mm", "x_mm", "y_mm"],
+                  "properties": {"d_mm": {"type": "number"}, "x_mm": {"type": "number"}, "y_mm": {"type": "number"}}}}
+      }
+    },
+    "tank": {
+      "type": "object",
+      "description": "Flat bottom, flat top plate. Origin 0,0 = centre of bottom plate, outside face",
+      "required": ["id_mm", "height_mm", "t_shell_mm", "t_bottom_mm", "t_top_mm"],
+      "properties": {
+        "id_mm": {"type": "number"}, "height_mm": {"type": "number", "description": "Bottom outside face to underside of top plate"},
+        "t_shell_mm": {"type": "number"}, "t_bottom_mm": {"type": "number"}, "t_top_mm": {"type": "number"},
+        "top_overhang_mm": {"type": "number", "default": 0}, "hatch_d_mm": {"type": "number"},
+        "pressure_bar": {"type": "number", "default": 0},
+        "nozzles": {"type": "array", "items": {"type": "object", "required": ["mark", "size", "angle_deg", "elev_mm"],
+          "properties": {"mark": {"type": "string"}, "service": {"type": "string"}, "size": {"type": "string"},
+                         "angle_deg": {"type": "number"}, "elev_mm": {"type": "number"},
+                         "od_mm": {"type": "number", "description": "Only from the pipe table; empty = 30 mm schematic, OD TBC"},
+                         "proj_mm": {"type": "number", "default": 60}}}},
+        "legs": {"type": "object", "properties": {"count": {"type": "integer", "minimum": 3}, "size_mm": {"type": "number"},
+                 "height_mm": {"type": "number"}, "attach_mm": {"type": "number", "default": 150},
+                 "start_deg": {"type": "number", "default": 90}, "base_plate_mm": {"type": "number"},
+                 "base_plate_t_mm": {"type": "number"}}}
+      }
+    }
+  },
+  "examples": [
+    {"part_type": "PLATE", "mark": "P-01", "title": "BASE PLATE", "qty": 4, "material": "S275JR", "standard": "none",
+     "plate": {"length_mm": 400, "width_mm": 300, "t_mm": 12, "corner_r_mm": 20,
+               "holes": [{"d_mm": 22, "x_mm": 50, "y_mm": 50}, {"d_mm": 22, "x_mm": 350, "y_mm": 50}]}}
+  ]
+}

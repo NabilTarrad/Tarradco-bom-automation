@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طرادكو – تسجيل الدخول</title>
+<link rel="icon" href="/static/logo.jpg">
+<style>
+:root{--ink:#132430;--mute:#5d6b75;--line:#dbe2e7;--red:#E31E24;--blue:#1F4E78;--err:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f2f4f7;color:var(--ink);font:15px/1.55 "Segoe UI",Tahoma,Arial,sans-serif}
+.card{width:min(380px,92vw);background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:14px;padding:26px}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:18px}.head img{height:46px}
+h1{font-size:18px;margin:0}.sub{color:var(--mute);font-size:13px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);margin-bottom:12px}
+input{font:inherit;border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:var(--ink)}
+input:focus{outline:2px solid #9cc3e6;border-color:#2c6aa0}
+button{width:100%;font:inherit;min-height:44px;border:0;border-radius:9px;background:var(--blue);color:#fff;cursor:pointer;font-size:16px}
+button:disabled{opacity:.6}
+.err{background:#fdecea;color:#7e1b15;border-radius:8px;padding:9px 12px;margin-bottom:12px;display:none}
+.ltr{direction:ltr;text-align:left}
+.note{color:var(--mute);font-size:12px;margin-top:12px}
+</style>
+</head>
+<body>
+<form class="card" id="f" autocomplete="on">
+  <div class="head"><img src="/static/logo.jpg" alt=""><div><h1 id="title">تسجيل الدخول</h1><div class="sub">نظام الـ BOM – المكتب الفني · طرادكو</div></div></div>
+  <div class="err" id="err"></div>
+  <div id="setupOnly" hidden>
+    <p class="sub" style="margin-top:0">أول تشغيل: اعمل حساب المدير. بعد كده تضيف المهندسين من جوه الصفحة.</p>
+    <label>الاسم الكامل<input id="name" autocomplete="name"></label>
+  </div>
+  <label>اسم المستخدم<input id="user" class="ltr" autocomplete="username" required autofocus></label>
+  <label>الباسورد<input id="pw" type="password" class="ltr" autocomplete="current-password" required></label>
+  <div id="setupOnly2" hidden><label>اكتب الباسورد تاني<input id="pw2" type="password" class="ltr" autocomplete="new-password"></label></div>
+  <button id="go">دخول</button>
+  <div class="note">نسيت الباسورد؟ كلّم المدير يغيّرهولك.</div>
+</form>
+<script>
+(async () => {
+  const $ = s => document.querySelector(s);
+  let setup = false;
+  try { setup = (await (await fetch('/api/setup_needed')).json()).setup; } catch (e) {}
+  if (setup) {
+    $('#title').textContent = 'إنشاء حساب المدير';
+    $('#setupOnly').hidden = false; $('#setupOnly2').hidden = false; $('#go').textContent = 'إنشاء ودخول';
+    $('#pw').autocomplete = 'new-password';
+  }
+  $('#f').onsubmit = async e => {
+    e.preventDefault();
+    const err = t => { $('#err').textContent = t; $('#err').style.display = 'block'; };
+    if (setup && $('#pw').value !== $('#pw2').value) return err('الباسوردين مش زي بعض');
+    $('#go').disabled = true;
+    const body = {user: $('#user').value, password: $('#pw').value, name: $('#name').value};
+    const r = await fetch(setup ? '/api/setup' : '/api/login', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+    const j = await r.json().catch(() => ({}));
+    $('#go').disabled = false;
+    if (!r.ok) return err(j.error || 'حصل خطأ');
+    location.href = '/';
+  };
+})();
+</script>
+</body>
+</html>

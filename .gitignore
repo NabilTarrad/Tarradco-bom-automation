@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+*.whl
+data/*
+!data/tenders/
+data/tenders/*
+!data/tenders/.keep
+tenders/*/01_drawings/_pages/
+tenders/*/01_drawings/_tiles/

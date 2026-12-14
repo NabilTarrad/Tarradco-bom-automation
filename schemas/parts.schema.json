@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TARRADCO parts.json \u2013 output of the drawing reader, input of the engine",
+  "type": "object",
+  "required": [
+    "tender",
+    "items",
+    "open_questions"
+  ],
+  "properties": {
+    "tender": {
+      "type": "object",
+      "required": [
+        "client",
+        "drawing_no",
+        "revision",
+        "date"
+      ],
+      "properties": {
+        "client": {
+          "type": "string"
+        },
+        "rfq_no": {
+          "type": "string"
+        },
+        "drawing_no": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "kerf_mm": {
+          "type": "number",
+          "default": 10
+        },
+        "edge_mm": {
+          "type": "number",
+          "default": 10
+        },
+        "stock_length_mm": {
+          "type": "object",
+          "description": "Per profile: PIPE, SECTION, ROUND_BAR, FLAT_BAR. 6000 or 12000 \u2013 confirm in intake question 5.",
+          "additionalProperties": {
+            "enum": [
+              6000,
+              12000
+            ]
+          }
+        },
+        "paint": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "question_ar",
+          "default",
+          "answer"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "description": "scope / material / stock / process / price / drawing"
+          },
+          "source": {
+            "type": "string",
+            "description": "sheet + view/zone"
+          },
+          "question_ar": {
+            "type": "string",
+            "description": "Question in Arabic"
+          },
+          "default": {
+            "type": "string"
+          },
+          "cost_impact": {
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              ""
+            ]
+          },
+          "answer": {
+            "type": "string",
+            "description": "Empty until answered. The engine refuses to build while any answer is empty."
+          }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "profile",
+          "qty",
+          "source",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Drawing item number"
+          },
+          "profile": {
+            "enum": [
+              "PLATE",
+              "PIPE",
+              "SECTION",
+              "ROUND_BAR",
+              "FLAT_BAR",
+              "CAP",
+              "BOUGHT",
+              "CONSUMABLE",
+              "PROCESS",
+              "WELD"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "material": {
+            "type": "string"
+          },
+          "qty": {
+            "type": "number",
+            "description": "Quantity for the FULL scope (all assemblies)"
+          },
+          "t_mm": {
+            "type": "number"
+          },
+          "length_mm": {
+            "type": "number"
+          },
+          "width_mm": {
+            "type": "number"
+          },
+          "nps": {
+            "type": "string"
+          },
+          "schedule": {
+            "type": "string"
+          },
+          "standard": {
+            "type": "string",
+            "description": "B36.10M (default) or EN10255"
+          },
+          "series": {
+            "enum": [
+              "MEDIUM",
+              "HEAVY"
+            ]
+          },
+          "section": {
+            "type": "string",
+            "description": "Exactly as in the Euronorm table, e.g. 'IPE 200', 'L 50x50x5'"
+          },
+          "d_mm": {
+            "type": "number"
+          },
+          "b_mm": {
+            "type": "number"
+          },
+          "stock_length_mm": {
+            "enum": [
+              6000,
+              12000
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "unit_kg": {
+            "type": "number",
+            "description": "Approximate unit weight for BOUGHT items (rule 6)"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "description": "Sheet + view/detail where it was read"
+          },
+          "status": {
+            "enum": [
+              "clear",
+              "unclear"
+            ]
+          },
+          "joint": {
+            "enum": [
+              "FILLET",
+              "BUTT_V60"
+            ]
+          },
+          "a_mm": {
+            "type": "number",
+            "description": "Fillet throat"
+          },
+          "leg_mm": {
+            "type": "number",
+            "description": "Fillet leg (a = 0.7 x leg)"
+          },
+          "cut_method": {
+            "enum": [
+              "LASER",
+              "PLASMA",
+              "OXY"
+            ]
+          },
+          "extra_cut_mm": {
+            "type": "number",
+            "description": "Holes/slots/bevels cut length per piece"
+          },
+          "paint": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "tank": {
+      "type": "object",
+      "description": "Filled by the codes-standards-engineer for API 650 tanks",
+      "properties": {
+        "D_m": {
+          "type": "number"
+        },
+        "H_m": {
+          "type": "number"
+        },
+        "G": {
+          "type": "number"
+        },
+        "E": {
+          "type": "number"
+        },
+        "CA_mm": {
+          "type": "number"
+        },
+        "shell_courses_mm": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "Bottom course first"
+        },
+        "bottom_t_mm": {
+          "type": "number"
+        },
+        "roof_t_mm": {
+          "type": "number"
+        },
+        "top_angle": {
+          "type": "string"
+        },
+        "manholes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "size_mm": {
+                "enum": [
+                  500,
+                  600,
+                  750,
+                  900
+                ]
+              },
+              "cover_t_mm": {
+                "type": "number"
+              },
+              "flange_t_mm": {
+                "type": "number"
+              },
+              "neck_t_mm": {
+                "type": "number"
+              },
+              "shell_t_mm": {
+                "type": "number"
+              },
+              "handles": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

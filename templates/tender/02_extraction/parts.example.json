@@ -1,0 +1,168 @@
+{
+  "tender": {
+    "client": "EXAMPLE CLIENT",
+    "rfq_no": "RFQ-0000",
+    "drawing_no": "EX-001",
+    "revision": "A",
+    "date": "2026-11-25",
+    "description": "Example skid frame (test data only)"
+  },
+  "settings": {
+    "kerf_mm": 10,
+    "edge_mm": 10,
+    "stock_length_mm": {
+      "PIPE": 6000,
+      "SECTION": 12000
+    }
+  },
+  "open_questions": [
+    {
+      "id": "Q1",
+      "question_ar": "هل نستخدم أطوال 12 م للقطاعات؟",
+      "default": "نعم 12 م",
+      "answer": "نعم"
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "profile": "PLATE",
+      "description": "Base plate",
+      "material": "S275JR",
+      "t_mm": 12,
+      "length_mm": 800,
+      "width_mm": 400,
+      "qty": 4,
+      "source": "Sheet 1 / Detail A",
+      "status": "clear",
+      "cut_method": "LASER",
+      "extra_cut_mm": 400
+    },
+    {
+      "id": "2",
+      "profile": "PLATE",
+      "description": "Gusset",
+      "material": "S275JR",
+      "t_mm": 12,
+      "length_mm": 200,
+      "width_mm": 150,
+      "qty": 16,
+      "source": "Sheet 1 / Detail B",
+      "status": "clear",
+      "cut_method": "PLASMA"
+    },
+    {
+      "id": "3",
+      "profile": "SECTION",
+      "description": "Main beam",
+      "material": "S275JR",
+      "section": "IPE 200",
+      "length_mm": 3200,
+      "qty": 4,
+      "source": "Sheet 1 / Plan",
+      "status": "clear"
+    },
+    {
+      "id": "4",
+      "profile": "PIPE",
+      "description": "Nozzle neck",
+      "material": "A106 Gr.B",
+      "nps": "3",
+      "schedule": "40",
+      "length_mm": 250,
+      "qty": 6,
+      "source": "Sheet 2 / Nozzle schedule",
+      "status": "clear"
+    },
+    {
+      "id": "5",
+      "profile": "CAP",
+      "description": "End cap",
+      "material": "A516 Gr.70",
+      "nps": "3",
+      "schedule": "160",
+      "qty": 8,
+      "source": "Sheet 2 / Detail C",
+      "status": "clear"
+    },
+    {
+      "id": "6",
+      "profile": "ROUND_BAR",
+      "description": "Manhole handle",
+      "material": "S275JR",
+      "d_mm": 16,
+      "length_mm": 400,
+      "qty": 2,
+      "source": "Sheet 2 / MH detail",
+      "status": "clear"
+    },
+    {
+      "id": "7",
+      "profile": "BOUGHT",
+      "description": "Flange 3\" Class 150 WN RF ASME B16.5",
+      "material": "A105",
+      "unit": "pcs",
+      "qty": 6,
+      "unit_kg": 3.6,
+      "source": "Sheet 2 / Nozzle schedule",
+      "status": "clear"
+    },
+    {
+      "id": "8",
+      "profile": "PROCESS",
+      "description": "Blast SA 2.5 + paint per spec",
+      "unit": "lot",
+      "qty": 1,
+      "source": "Sheet 1 / General notes",
+      "status": "clear"
+    },
+    {
+      "id": "9",
+      "profile": "WELD",
+      "description": "Gusset fillet welds",
+      "joint": "FILLET",
+      "a_mm": 6,
+      "length_mm": 400,
+      "qty": 16,
+      "source": "Sheet 1 / weld note",
+      "status": "clear"
+    },
+    {
+      "id": "10",
+      "profile": "WELD",
+      "description": "Base plate butt weld",
+      "joint": "BUTT_V60",
+      "t_mm": 12,
+      "length_mm": 800,
+      "qty": 2,
+      "source": "Sheet 1 / Detail A",
+      "status": "clear"
+    }
+  ],
+  "tank": {
+    "D_m": 8,
+    "H_m": 9.5,
+    "G": 1.0,
+    "E": 0.85,
+    "CA_mm": 0,
+    "shell_courses_mm": [
+      6,
+      5,
+      5,
+      5
+    ],
+    "bottom_t_mm": 6,
+    "roof_t_mm": 5,
+    "top_angle": "L 50x50x5",
+    "manholes": [
+      {
+        "size_mm": 600,
+        "cover_t_mm": 12,
+        "flange_t_mm": 10,
+        "neck_t_mm": 6,
+        "shell_t_mm": 6,
+        "handles": 0
+      }
+    ]
+  }
+}

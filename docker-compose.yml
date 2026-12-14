@@ -1,0 +1,10 @@
+services:
+  tarradco-bom:
+    build: .
+    image: tarradco-bom:latest
+    container_name: tarradco-bom
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
